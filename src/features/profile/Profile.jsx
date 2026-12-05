@@ -61,7 +61,7 @@ function Profile() {
   useEffect(() => {
     async function fetchProfile() {
       try {
-        const res = await fetch("http://localhost:5001/api/user/profile", {
+        const res = await fetch("/api/user/profile", {
           credentials: "include",
         });
         const data = await res.json();
@@ -70,7 +70,7 @@ function Profile() {
 
         if (data.role === "salle") {
           const photosRes = await fetch(
-            "http://localhost:5001/api/user/gym/photos",
+            "/api/user/gym/photos",
             {
               credentials: "include",
             },
@@ -78,7 +78,7 @@ function Profile() {
           setGymPhotos(await photosRes.json());
 
           const pricingRes = await fetch(
-            "http://localhost:5001/api/user/gym/pricing",
+            "/api/user/gym/pricing",
             {
               credentials: "include",
             },
@@ -88,13 +88,13 @@ function Profile() {
 
         if (data.role === "coach") {
           const certRes = await fetch(
-            "http://localhost:5001/api/user/certifications",
+            "/api/user/certifications",
             { credentials: "include" },
           );
           setCoachCertifications(await certRes.json());
 
           const availRes = await fetch(
-            "http://localhost:5001/api/user/availabilities",
+            "/api/user/availabilities",
             { credentials: "include" },
           );
           const availData = await availRes.json();
@@ -141,7 +141,7 @@ function Profile() {
     uploadFormData.append("avatar", file);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/avatar", {
+      const res = await fetch("/api/user/avatar", {
         method: "POST",
         credentials: "include",
         body: uploadFormData,
@@ -163,7 +163,7 @@ function Profile() {
 
   async function handleLogout() {
     try {
-      await fetch("http://localhost:5001/api/logout", {
+      await fetch("/api/logout", {
         method: "POST",
         credentials: "include",
       });
@@ -193,7 +193,7 @@ function Profile() {
     setMessage({ type: "", text: "" });
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/profile", {
+      const res = await fetch("/api/user/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -229,7 +229,7 @@ function Profile() {
     setPasswordMessage({ type: "", text: "" });
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/password", {
+      const res = await fetch("/api/user/password", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -261,7 +261,7 @@ function Profile() {
   {
     console.log(
       "URL construite:",
-      `http://localhost:5001${profile.avatar_url}`,
+      profile.avatar_url,
     );
   }
 
@@ -298,7 +298,7 @@ function Profile() {
             id="profileForm"
           >
             <AvatarUpload
-              avatarUrl={`http://localhost:5001${profile.avatar_url}`}
+              avatarUrl={profile.avatar_url}
               onAvatarChange={handleAvatarChange}
             />
             <div className={styles.inputContainer}>

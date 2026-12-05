@@ -15,7 +15,7 @@ function UserProfileIcon({
 
   async function handleLogout() {
     try {
-      await fetch("http://localhost:5001/api/logout", {
+      await fetch("/api/logout", {
         method: "POST",
         credentials: "include",
       });

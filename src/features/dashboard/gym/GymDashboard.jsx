@@ -14,7 +14,7 @@ import QuickActionsPanel from "../components/QuickAction";
 import PageLoader from "../../../components/PageLoader";
 import { getNavLinksForRole } from "../../../config/navLinksConfig";
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "/api";
 
 const DAY_NAMES = [
   "Dimanche",
@@ -285,7 +285,7 @@ function GymDashboard() {
                   {photos.slice(0, 4).map((photo) => (
                     <img
                       key={photo.id_photo}
-                      src={`http://localhost:5001${photo.photo_url}`}
+                      src={photo.photo_url}
                       alt=""
                       className={styles.photoThumb}
                     />

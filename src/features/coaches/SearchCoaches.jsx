@@ -35,7 +35,7 @@ const SearchCoaches = () => {
   useEffect(() => {
     async function fetchFavorites() {
       try {
-        const res = await fetch("http://localhost:5001/api/favorites", {
+        const res = await fetch("/api/favorites", {
           credentials: "include",
         });
 
@@ -60,7 +60,7 @@ const SearchCoaches = () => {
 
     try {
       const res = await fetch(
-        `http://localhost:5001/api/favorites/coach/${id_coach}`,
+        `/api/favorites/coach/${id_coach}`,
         {
           method: isCurrentlyFavorited ? "DELETE" : "POST",
           credentials: "include",
@@ -81,7 +81,7 @@ const SearchCoaches = () => {
     async function fetchFilterOptions() {
       try {
         const res = await fetch(
-          "http://localhost:5001/api/search/coach-filters",
+          "/api/search/coach-filters",
           {
             credentials: "include",
           },
@@ -132,7 +132,7 @@ const SearchCoaches = () => {
         if (sortBy) params.set("sort", sortBy);
 
         const res = await fetch(
-          `http://localhost:5001/api/search/coaches?${params}`,
+          `/api/search/coaches?${params}`,
           { credentials: "include", signal: controller.signal },
         );
 

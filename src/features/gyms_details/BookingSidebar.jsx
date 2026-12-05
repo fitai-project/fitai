@@ -23,7 +23,7 @@ const BookingSidebar = ({
     async function checkStatus() {
       try {
         const res = await fetch(
-          `http://localhost:5001/api/gyms/${gymId}/subscription-status`,
+          `/api/gyms/${gymId}/subscription-status`,
           { credentials: "include" },
         );
 
@@ -50,7 +50,7 @@ const BookingSidebar = ({
     async function fetchPricing() {
       try {
         const res = await fetch(
-          `http://localhost:5001/api/gyms/${gymId}/pricing`,
+          `/api/gyms/${gymId}/pricing`,
           { credentials: "include" },
         );
 
@@ -76,7 +76,7 @@ const BookingSidebar = ({
     setError("");
 
     try {
-      const res = await fetch(`http://localhost:5001/api/gyms/${gymId}/subscribe`, {
+      const res = await fetch(`/api/gyms/${gymId}/subscribe`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

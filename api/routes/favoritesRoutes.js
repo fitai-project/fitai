@@ -200,7 +200,7 @@ router.get(
 
       const gyms = gymsResult.rows.map((gym) => ({
         ...gym,
-        image: gym.image ? `http://localhost:5001${gym.image}` : null,
+        image: gym.image || null,
       }));
 
       res.json({ gyms, coaches: coachesResult.rows });

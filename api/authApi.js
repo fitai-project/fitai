@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5001/api";
+const API_URL = "/api";
 
 export async function signupUser(data) {
   const response = await fetch(`${API_URL}/signup`, {

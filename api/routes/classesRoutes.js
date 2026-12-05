@@ -59,9 +59,7 @@ router.get(
       }
 
       const gym = gymResult.rows[0];
-      gym.thumbnailUrl = gym.thumbnail_url
-        ? `http://localhost:5001${gym.thumbnail_url}`
-        : null;
+      gym.thumbnailUrl = gym.thumbnail_url || null;
       delete gym.thumbnail_url;
 
       const params = [gymId, start];

@@ -14,7 +14,7 @@ import styles from "./MyReservations.module.css";
 import { useAuth } from "../../../context/AuthContext";
 import { getNavLinksForRole } from "../../../config/navLinksConfig";
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "/api";
 
 // Onglet principal : avec qui/quoi est la réservation. Les coachs et les
 // salles ont des modèles différents (une demande coach doit être confirmée

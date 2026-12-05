@@ -17,7 +17,7 @@ import ProfileCompletionBanner from "../components/ProfileCompletionBanner";
 import { getNavLinksForRole } from "../../../config/navLinksConfig";
 import styles from "./CoachDashboard.module.css";
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "/api";
 
 function formatSessionTime(booking) {
   const date = new Date(booking.booking_date);

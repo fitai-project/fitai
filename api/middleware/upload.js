@@ -1,5 +1,6 @@
 import multer from "multer";
 import path from "path";
+import { UPLOADS_DIR } from "../config.js";
 
 // /uploads is served statically to anyone (express.static), so accepting
 // arbitrary file types/sizes here would let any logged-in user host
@@ -22,7 +23,7 @@ function imageFileFilter(req, file, cb) {
 }
 
 const storage = multer.diskStorage({
-  destination: "./uploads/profile-picture",
+  destination: path.join(UPLOADS_DIR, "profile-picture"),
   filename: (req, file, cb) => {
     const uniqueName = `user_${req.user.id_user}_${Date.now()}${path.extname(file.originalname)}`;
     cb(null, uniqueName);
@@ -34,7 +35,7 @@ const MAX_CERTIFICATION_SIZE = 10 * 1024 * 1024; // 10MB
 
 export const uploadCertification = multer({
   storage: multer.diskStorage({
-    destination: "./uploads/certifications",
+    destination: path.join(UPLOADS_DIR, "certifications"),
     filename: (req, file, cb) => {
       const uniqueName = `cert_${req.user.id_user}_${Date.now()}${path.extname(file.originalname)}`;
       cb(null, uniqueName);

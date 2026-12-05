@@ -23,7 +23,7 @@ const GymDetail = () => {
 
     async function fetchGym() {
       try {
-        const res = await fetch(`http://localhost:5001/api/gyms/${id}`, {
+        const res = await fetch(`/api/gyms/${id}`, {
           credentials: "include",
         });
         if (!res.ok) {

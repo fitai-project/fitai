@@ -55,7 +55,7 @@ function BookingWidget({
       try {
         const dateStr = selectedDate.toISOString().split("T")[0];
         const res = await fetch(
-          `http://localhost:5001/api/coaches/${providerId}/available-slots?date=${dateStr}`,
+          `/api/coaches/${providerId}/available-slots?date=${dateStr}`,
           { credentials: "include" },
         );
         const data = await res.json();
@@ -77,7 +77,7 @@ function BookingWidget({
     setMessage({ type: "", text: "" });
 
     try {
-      const res = await fetch("http://localhost:5001/api/bookings", {
+      const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

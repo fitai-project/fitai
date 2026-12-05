@@ -93,7 +93,7 @@ router.get("/search/gyms", ensurePratiquant, async (req, res) => {
 
     const gymsWithFullImageUrl = dataResult.rows.map((gym) => ({
       ...gym,
-      image: gym.image ? `http://localhost:5001${gym.image}` : null,
+      image: gym.image || null,
     }));
 
     res.json({
@@ -143,7 +143,6 @@ router.get("/gyms/:id", ensurePratiquant, async (req, res) => {
 
     const gym = gymResult.rows[0];
 
-    gym.photos = gym.photos.map((p) => `http://localhost:5001${p}`);
     gym.facilities = gym.amenityTags.map((tag) => ({ icon: tag, label: tag }));
 
     const DAY_NAMES = [

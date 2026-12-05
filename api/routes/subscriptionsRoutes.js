@@ -56,7 +56,7 @@ router.get(
 
       const subscriptions = result.rows.map((row) => ({
         ...row,
-        gym_image: row.gym_image ? `http://localhost:5001${row.gym_image}` : null,
+        gym_image: row.gym_image || null,
       }));
 
       res.json(subscriptions);
@@ -102,7 +102,7 @@ router.get(
       const subscribers = result.rows.map((row) => ({
         ...row,
         member_avatar: row.member_avatar
-          ? `http://localhost:5001${row.member_avatar}`
+          ? row.member_avatar
           : null,
       }));
 

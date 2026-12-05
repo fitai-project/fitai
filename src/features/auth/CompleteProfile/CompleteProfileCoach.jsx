@@ -59,7 +59,7 @@ function CompleteProfileCoach() {
     uploadFormData.append("avatar", file);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/avatar", {
+      const res = await fetch("/api/user/avatar", {
         method: "POST",
         credentials: "include",
         body: uploadFormData,
@@ -86,13 +86,13 @@ function CompleteProfileCoach() {
     async function fetchAll() {
       try {
         const [profileRes, availRes, certRes] = await Promise.all([
-          fetch("http://localhost:5001/api/user/profile", {
+          fetch("/api/user/profile", {
             credentials: "include",
           }),
-          fetch("http://localhost:5001/api/user/availabilities", {
+          fetch("/api/user/availabilities", {
             credentials: "include",
           }),
-          fetch("http://localhost:5001/api/user/certifications", {
+          fetch("/api/user/certifications", {
             credentials: "include",
           }),
         ]);
@@ -126,7 +126,7 @@ function CompleteProfileCoach() {
     setSpecialites(newSpecialites);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/specialites", {
+      const res = await fetch("/api/user/specialites", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -154,7 +154,7 @@ function CompleteProfileCoach() {
     uploadFormData.append("certification", file);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/certifications", {
+      const res = await fetch("/api/user/certifications", {
         method: "POST",
         credentials: "include",
         body: uploadFormData,
@@ -180,7 +180,7 @@ function CompleteProfileCoach() {
   async function handleCertificationDelete(id) {
     try {
       const res = await fetch(
-        `http://localhost:5001/api/user/certifications/${id}`,
+        `/api/user/certifications/${id}`,
         { method: "DELETE", credentials: "include" },
       );
 
@@ -216,7 +216,7 @@ function CompleteProfileCoach() {
     if (availabilities.length === 0) return;
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/availabilities", {
+      const res = await fetch("/api/user/availabilities", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -240,7 +240,7 @@ function CompleteProfileCoach() {
     if (!formData.price_per_session) return;
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/price", {
+      const res = await fetch("/api/user/price", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -314,7 +314,7 @@ function CompleteProfileCoach() {
             <AvatarUpload
               avatarUrl={
                 profile.avatar_url
-                  ? `http://localhost:5001${profile.avatar_url}`
+                  ? profile.avatar_url
                   : DEFAULT_AVATAR_BY_ROLE[profile.role]
               }
               onAvatarChange={handleAvatarChange}

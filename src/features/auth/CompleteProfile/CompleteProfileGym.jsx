@@ -53,7 +53,7 @@ function CompleteProfileGym() {
     setPricing(newPricing);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/gym/pricing", {
+      const res = await fetch("/api/user/gym/pricing", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -75,10 +75,10 @@ function CompleteProfileGym() {
     async function fetchAll() {
       try {
         const [profileRes, photosRes] = await Promise.all([
-          fetch("http://localhost:5001/api/user/profile", {
+          fetch("/api/user/profile", {
             credentials: "include",
           }),
-          fetch("http://localhost:5001/api/user/gym/photos", {
+          fetch("/api/user/gym/photos", {
             credentials: "include",
           }),
         ]);
@@ -110,7 +110,7 @@ function CompleteProfileGym() {
 
   async function saveDetails(fieldName, value) {
     try {
-      const res = await fetch("http://localhost:5001/api/user/gym/details", {
+      const res = await fetch("/api/user/gym/details", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -132,7 +132,7 @@ function CompleteProfileGym() {
     uploadFormData.append("photo", file);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/gym/photos", {
+      const res = await fetch("/api/user/gym/photos", {
         method: "POST",
         credentials: "include",
         body: uploadFormData,
@@ -153,7 +153,7 @@ function CompleteProfileGym() {
   async function handlePhotoRemove(id_photo) {
     try {
       const res = await fetch(
-        `http://localhost:5001/api/user/gym/photos/${id_photo}`,
+        `/api/user/gym/photos/${id_photo}`,
         {
           method: "DELETE",
           credentials: "include",
@@ -187,7 +187,7 @@ function CompleteProfileGym() {
 
     try {
       const res = await fetch(
-        "http://localhost:5001/api/user/gym/opening-hours",
+        "/api/user/gym/opening-hours",
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -210,7 +210,7 @@ function CompleteProfileGym() {
     setEquipment(newEquipment);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/gym/equipment", {
+      const res = await fetch("/api/user/gym/equipment", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -284,7 +284,7 @@ function CompleteProfileGym() {
             {photos.map((photo) => (
               <ImagePreview
                 key={photo.id_photo}
-                imageSrc={`http://localhost:5001${photo.photo_url}`}
+                imageSrc={photo.photo_url}
                 onRemove={() => handlePhotoRemove(photo.id_photo)}
               />
             ))}

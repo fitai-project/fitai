@@ -90,7 +90,7 @@ function SelectRole() {
     setIsLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5001/api/user/role", {
+      const res = await fetch("/api/user/role", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

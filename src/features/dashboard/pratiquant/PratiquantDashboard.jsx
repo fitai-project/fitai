@@ -16,7 +16,7 @@ import iconMap from "../../../config/iconMap";
 import { getNavLinksForRole } from "../../../config/navLinksConfig";
 import styles from "./PratiquantDashboard.module.css";
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "/api";
 
 function formatSessionTime(booking) {
   const date = new Date(booking.booking_date);

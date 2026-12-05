@@ -16,6 +16,15 @@ import classesRoutes from "./routes/classesRoutes.js";
 import pool from "./db/pool.js";
 import { Strategy as GoogleStrategy } from "passport-google-oauth2";
 import subscriptionsRoutes from "./routes/subscriptionsRoutes.js";
+import connectPgSimple from "connect-pg-simple";
+import {
+  IS_PROD,
+  CLIENT_URL,
+  UPLOADS_DIR,
+  BUNDLED_UPLOADS_DIR,
+  FRONTEND_DIST,
+} from "./config.js";
+import path from "node:path";
 
 env.config();
 
@@ -23,17 +32,25 @@ const app = express();
 
 const port = process.env.PORT || 5000;
 
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    credentials: true,
-  }),
-);
+// Derrière le proxy HTTPS de Railway : nécessaire pour les cookies `secure`.
+if (IS_PROD) app.set("trust proxy", 1);
 
-app.use("/uploads", express.static("uploads"));
+// En production le frontend est servi par ce même serveur (même origine) :
+// CORS n'est utile que si CLIENT_URL pointe vers un autre domaine.
+if (CLIENT_URL) {
+  app.use(cors({ origin: CLIENT_URL, credentials: true }));
+}
+
+app.use("/uploads", express.static(UPLOADS_DIR));
+// Secours pour les avatars par défaut versionnés dans le dépôt.
+app.use("/uploads", express.static(BUNDLED_UPLOADS_DIR));
+
+const PgSession = connectPgSimple(session);
 
 app.use(
   session({
+    // Sessions stockées en base : elles survivent aux redémarrages.
+    store: new PgSession({ pool, createTableIfMissing: true }),
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
@@ -41,9 +58,8 @@ app.use(
       maxAge: 24 * 60 * 60 * 1000,
       httpOnly: true,
       sameSite: "lax",
-      // TODO: set `secure: true` once this runs behind HTTPS in production —
-      // it's left off here because it would silently break the cookie on
-      // local http:// dev.
+      // HTTPS uniquement en production (en local on reste en http://).
+      secure: IS_PROD,
     },
   }),
 );
@@ -63,6 +79,22 @@ app.use("/api", coachRoutes);
 app.use("/api", bookingRoutes);
 app.use("/api", classesRoutes);
 app.use("/api", subscriptionsRoutes);
+
+app.get("/api/health", (req, res) => res.json({ status: "ok" }));
+
+// Toute autre route /api inconnue : 404 JSON plutôt que la page du frontend.
+app.use("/api", (req, res) => {
+  res.status(404).json({ message: "Route introuvable" });
+});
+
+// Frontend compilé (npm run build) : fichiers statiques + fallback SPA pour
+// que React Router gère les URLs comme /dashboard ou /coach/12.
+if (IS_PROD) {
+  app.use(express.static(FRONTEND_DIST));
+  app.get(/^(?!\/uploads\/).*/, (req, res) => {
+    res.sendFile(path.join(FRONTEND_DIST, "index.html"));
+  });
+}
 
 passport.use(
   "google",
@@ -126,5 +158,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(port, () => {
-  console.log(`The server is running at http://localhost:${port}`);
+  console.log(`The server is running on port ${port}`);
 });

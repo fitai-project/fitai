@@ -38,7 +38,7 @@ function CoachProfileFields({
     const uploadFormData = new FormData();
     uploadFormData.append("certification", file);
     try {
-      const res = await fetch("http://localhost:5001/api/user/certifications", {
+      const res = await fetch("/api/user/certifications", {
         method: "POST",
         credentials: "include",
         body: uploadFormData,
@@ -58,7 +58,7 @@ function CoachProfileFields({
   async function handleCertificationDelete(id) {
     try {
       const res = await fetch(
-        `http://localhost:5001/api/user/certifications/${id}`,
+        `/api/user/certifications/${id}`,
         { method: "DELETE", credentials: "include" },
       );
       const data = await res.json();
@@ -76,7 +76,7 @@ function CoachProfileFields({
   async function handleSpecialitesChange(newSpecialites) {
     setSpecialites(newSpecialites);
     try {
-      const res = await fetch("http://localhost:5001/api/user/specialites", {
+      const res = await fetch("/api/user/specialites", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -93,7 +93,7 @@ function CoachProfileFields({
   async function handlePriceBlur() {
     if (!priceValue) return;
     try {
-      const res = await fetch("http://localhost:5001/api/user/price", {
+      const res = await fetch("/api/user/price", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -120,7 +120,7 @@ function CoachProfileFields({
         })),
       );
 
-      const res = await fetch("http://localhost:5001/api/user/availabilities", {
+      const res = await fetch("/api/user/availabilities", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

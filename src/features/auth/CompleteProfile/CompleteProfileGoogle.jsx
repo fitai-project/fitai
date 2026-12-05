@@ -70,7 +70,7 @@ function CompleteProfile() {
 
     try {
       const res = await fetch(
-        "http://localhost:5001/api/user/complete-profile",
+        "/api/user/complete-profile",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

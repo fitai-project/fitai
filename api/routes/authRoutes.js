@@ -2,6 +2,7 @@ import { Router } from "express";
 import { signup, login } from "../user/controllers/authController.js";
 import { ensurePassportAuth } from "../middleware/ensureAuth.js";
 import passport from "passport";
+import { CLIENT_URL } from "../config.js";
 
 const router = Router();
 
@@ -18,11 +19,11 @@ router.get(
 router.get(
   "/auth/google/callback",
   passport.authenticate("google", {
-    failureRedirect: "http://localhost:5173/login",
+    failureRedirect: `${CLIENT_URL}/login`,
   }),
   (req, res) => {
     if (!req.user.role) {
-      return res.redirect("http://localhost:5173/role");
+      return res.redirect(`${CLIENT_URL}/role`);
     }
     if (!req.user.telephone || !req.user.city) {
       const params = new URLSearchParams({
@@ -30,9 +31,9 @@ router.get(
         full_name: req.user.full_name,
         email: req.user.email,
       });
-      return res.redirect(`http://localhost:5173/complete-profile?${params}`);
+      return res.redirect(`${CLIENT_URL}/complete-profile?${params}`);
     }
-    res.redirect("http://localhost:5173/dashboard");
+    res.redirect(`${CLIENT_URL}/dashboard`);
   },
 );
 

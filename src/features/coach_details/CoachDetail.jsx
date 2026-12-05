@@ -31,10 +31,10 @@ function CoachDetail() {
     async function fetchAll() {
       try {
         const [coachRes, availRes] = await Promise.all([
-          fetch(`http://localhost:5001/api/coaches/${id}`, {
+          fetch(`/api/coaches/${id}`, {
             credentials: "include",
           }),
-          fetch(`http://localhost:5001/api/coaches/${id}/availabilities`, {
+          fetch(`/api/coaches/${id}/availabilities`, {
             credentials: "include",
           }),
         ]);
@@ -70,7 +70,7 @@ function CoachDetail() {
         <div className={styles.layoutGrid}>
           <div className={styles.leftColumn}>
             <img
-              src={`http://localhost:5001${coach.avatar_url}`}
+              src={coach.avatar_url}
               alt={coach.full_name}
               className={styles.coverImage}
             />
@@ -133,7 +133,7 @@ function CoachDetail() {
                     <CertificationBadge
                       key={cert.id_certification}
                       label={cert.file_name}
-                      downloadUrl={`http://localhost:5001/api/certifications/${cert.id_certification}/download`}
+                      downloadUrl={`/api/certifications/${cert.id_certification}/download`}
                     />
                   ))}
                 </div>

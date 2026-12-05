@@ -84,7 +84,7 @@ function Login() {
                 <span className={styles.line} />
               </div>
               <a
-                href="http://localhost:5001/api/auth/google"
+                href="/api/auth/google"
                 className={styles.googleLink}
               >
                 <Button variant="outline" className={styles.fullWidthButton}>

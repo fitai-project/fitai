@@ -15,7 +15,7 @@ import styles from "./GymSubscribers.module.css";
 import { useAuth } from "../../../context/AuthContext";
 import { getNavLinksForRole } from "../../../config/navLinksConfig";
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "/api";
 
 const TABS = [
   { key: "active", label: "Actifs" },

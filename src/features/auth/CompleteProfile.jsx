@@ -12,7 +12,7 @@ function CompleteProfile() {
   useEffect(() => {
     async function fetchProfile() {
       try {
-        const res = await fetch("http://localhost:5001/api/user/profile", {
+        const res = await fetch("/api/user/profile", {
           credentials: "include",
         });
         const data = await res.json();

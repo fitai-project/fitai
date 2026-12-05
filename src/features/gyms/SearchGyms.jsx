@@ -36,7 +36,7 @@ const SearchGyms = () => {
   useEffect(() => {
     async function fetchFavorites() {
       try {
-        const res = await fetch("http://localhost:5001/api/favorites", {
+        const res = await fetch("/api/favorites", {
           credentials: "include",
         });
 
@@ -60,7 +60,7 @@ const SearchGyms = () => {
     });
 
     try {
-      const res = await fetch(`http://localhost:5001/api/favorites/${id_gym}`, {
+      const res = await fetch(`/api/favorites/${id_gym}`, {
         method: isCurrentlyFavorited ? "DELETE" : "POST",
         credentials: "include",
       });
@@ -79,7 +79,7 @@ const SearchGyms = () => {
   useEffect(() => {
     async function fetchFilterOptions() {
       try {
-        const res = await fetch("http://localhost:5001/api/search/filters", {
+        const res = await fetch("/api/search/filters", {
           credentials: "include",
         });
         const data = await res.json();
@@ -120,7 +120,7 @@ const SearchGyms = () => {
         if (sortBy) params.set("sort", sortBy);
 
         const res = await fetch(
-          `http://localhost:5001/api/search/gyms?${params}`,
+          `/api/search/gyms?${params}`,
           {
             credentials: "include",
             signal: controller.signal,

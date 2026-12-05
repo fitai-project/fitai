@@ -23,7 +23,7 @@ const BookingConfirmation = () => {
 
     try {
       const res = await fetch(
-        `http://localhost:5001/api/gyms/${gymId}/classes?day=${activeDay}`,
+        `/api/gyms/${gymId}/classes?day=${activeDay}`,
         { credentials: "include" },
       );
 
@@ -56,7 +56,7 @@ const BookingConfirmation = () => {
     );
 
     try {
-      const res = await fetch(`http://localhost:5001/api/classes/${classId}/book`, {
+      const res = await fetch(`/api/classes/${classId}/book`, {
         method: "POST",
         credentials: "include",
       });

@@ -59,7 +59,7 @@ function CoachBookings() {
   async function fetchBookings() {
     setError("");
     try {
-      const res = await fetch("http://localhost:5001/api/coach/bookings", {
+      const res = await fetch("/api/coach/bookings", {
         credentials: "include",
       });
 
@@ -80,7 +80,7 @@ function CoachBookings() {
   async function handleStatusChange(id_booking, status) {
     try {
       const res = await fetch(
-        `http://localhost:5001/api/bookings/${id_booking}/status`,
+        `/api/bookings/${id_booking}/status`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
