@@ -1,0 +1,92 @@
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.85em 1.5em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease-in-out;
+  font-family: var(--headline-font);
+}
+
+/* Couleurs (Variants) */
+.btn--primary {
+  font-size: 2.2em;
+  background-color: var(--primary-color);
+  color: var(--secondary);
+  font-weight: 900;
+}
+
+.btn--primary:hover {
+  opacity: 0.8;
+}
+
+.btn--primary:active {
+  transform: scale(0.95);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border: 1px solid var(--secondary-color);
+  color: var(--secondary-color);
+  font-size: 2em;
+}
+
+.btn--noBorder {
+  background-color: transparent;
+  border: none;
+  color: var(--secondary-color);
+  font-size: 2sem;
+}
+
+.btn--outline:hover {
+  background-color: var(--secondary-color);
+  color: var(--neutral);
+}
+
+.btn--outline svg {
+  transform: translateY(2px);
+}
+
+/* Btn Shape */
+.btn--shape-default {
+  border-radius: 0;
+}
+
+.btn--shape-skewed {
+  clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0% 100%);
+  border-radius: 0;
+}
+
+.btn--shape-skewed-right {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+  border-radius: 0;
+}
+
+.btn--shape-skewed-left {
+  clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0;
+}
+
+.btn--shape-cut-corner {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%
+  );
+  border-radius: 0;
+}
+
+/* --- Icône (animation conservée) */
+.btnContentIcon {
+  display: inline-block;
+  transition: 0.15s ease-out;
+}
+
+.btn--primary:hover .btnContentIcon {
+  transform: translateX(6px);
+}

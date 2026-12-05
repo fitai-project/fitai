@@ -1,0 +1,84 @@
+.pageWrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-primary);
+}
+
+.mainContent {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  /* Add padding-top to account for the fixed Navbar (approx 80-100px) */
+  padding: 100px 1.5em 2em 1.5em;
+}
+
+/* NEW: Space below the gallery */
+.galleryWrapper {
+  margin-bottom: 2.5em;
+  width: 100%;
+}
+
+.layoutGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.headerWrapper {
+  /* Removed top margin since the gallery is above it now */
+  margin-bottom: 1.5em;
+}
+
+.tabContent {
+  margin-bottom: 2em;
+}
+
+.placeholder {
+  padding: 3em 1em;
+  text-align: center;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  margin-top: 2em;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+/* 
+  Mobile specific padding for Footer wrapper.
+  This pushes the footer up so the fixed bottom BookingSidebar 
+  does not cover the copyright text.
+*/
+.footerWrapper {
+  padding-bottom: 80px;
+}
+
+/* =========================================
+   Desktop Layout (1024px and up)
+   ========================================= */
+@media (min-width: 1024px) {
+  .layoutGrid {
+    flex-direction: row;
+    align-items: flex-start;
+    /* Increase the gap to add more space between the images and the card */
+    gap: 4em; 
+  }
+
+  .leftColumn {
+    flex: 1;
+    min-width: 0; 
+    /* Add a max-width to prevent the image grid from getting too large */
+    max-width: 800px; 
+  }
+
+  .rightColumn {
+    width: 55em;
+    /* flex-shrink: 0; Prevents the sidebar from shrinking */
+  }
+
+  .footerWrapper {
+    padding-bottom: 0;
+  }
+}

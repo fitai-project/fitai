@@ -1,0 +1,13 @@
+.panel {
+  background-color: var(--light-neutral);
+  padding: 2em 2.5em;
+  transition: all 0.15s ease-in-out;
+  min-height: 28em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel:hover {
+  transform: scale(1.02);
+}

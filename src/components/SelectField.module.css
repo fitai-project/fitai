@@ -1,0 +1,12 @@
+.selectContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.select {
+  background-color: var(--light-neutral);
+  border: none;
+  color: var(--secondary);
+  padding: 1em;
+}

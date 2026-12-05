@@ -1,0 +1,55 @@
+.header {
+  padding-top: 5em;
+}
+
+.main section {
+  padding: 0;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 4em;
+}
+
+.messageIndicator {
+  margin-top: 4em;
+}
+
+.customHeader {
+  border-left: 5px solid var(--primary-color);
+  padding-left: 1em;
+}
+
+.imagesGridContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1em;
+}
+
+.info {
+  font-size: 1.6rem;
+  margin-top: 1em;
+  font-weight: 600;
+  color: var(--light-primary);
+  font-style: italic;
+}
+
+.customSubmitBtn {
+  justify-self: center;
+}
+
+@media (min-width: 56.5em) {
+  .imagesGridContainer {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .customSubmitBtn {
+    justify-self: flex-end;
+  }
+
+  .customInput {
+    padding: 3em;
+  }
+}

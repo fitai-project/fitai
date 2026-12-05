@@ -1,0 +1,42 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.dayRow {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.dayToggle {
+  padding: 0.5em 1em;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  min-width: 4em;
+}
+
+.dayToggle.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.timeInputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--color-text-secondary);
+}
+
+.timeInput {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.4em;
+  color: var(--color-text-primary);
+}

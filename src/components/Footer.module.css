@@ -1,0 +1,135 @@
+/* src/components/home/Footer.css */
+.footer {
+  background-color: var(--color-bg-primary);
+  border-top: 1px solid var(--color-border);
+  padding: 4em 2em 2em 2em;
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3em;
+}
+/* Center alignment for mobile devices */
+.footer__container {
+  align-items: center;
+  text-align: center;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer__links-grid {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Sur tablette et PC, on sépare le logo (gauche) et les liens (droite) */
+@media (min-width: 768px) {
+  .footer__container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.footer__brand {
+  max-width: 300px;
+}
+
+.footer__logo {
+  width: 5em;
+}
+
+.footer__tagline {
+  color: var(--color-text-secondary);
+  font-size: 1.3em !important;
+  margin-top: 1em;
+  line-height: 1.5;
+}
+
+.footer__links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3em;
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.footer__heading {
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-size: 1.5em !important;
+  letter-spacing: 1px;
+  margin-bottom: 0.5em;
+  color: var(--color-text-primary);
+}
+
+.footer__column a {
+  color: var(--color-text-secondary);
+  font-size: 1.2em !important;
+  transition: color 0.3s ease;
+}
+
+.footer__column a:hover {
+  color: var(--color-accent); /* Devient rouge au survol, plus sympa ! */
+}
+
+/* Section tout en bas (Copyright) */
+.footer__bottom {
+  max-width: 1200px;
+  margin: 4em auto 0 auto;
+  padding-top: 2em;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  color: var(--color-text-secondary);
+  font-size: 1.2em;
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+}
+
+/* Sur tablette et PC, les infos légales s'alignent sur une seule ligne */
+@media (min-width: 768px) {
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.footer__legal {
+  display: flex;
+  gap: 1.5em;
+}
+
+.footer__legal a:hover {
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 1200px) {
+  .footer__logo {
+    font-size: 1.9em;
+  }
+
+  .footer__tagline {
+    font-size: 1.05em;
+  }
+
+  .footer__heading {
+    font-size: 1.1em;
+  }
+
+  .footer__column a {
+    font-size: 1.05em;
+  }
+}

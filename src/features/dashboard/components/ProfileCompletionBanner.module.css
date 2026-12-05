@@ -1,0 +1,38 @@
+.profileCompletionBanner {
+  background-color: var(--light-neutral);
+  padding: 2em;
+  border: 1px solid var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  margin-bottom: 1em;
+}
+
+.profileCompletionContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  font-size: 1.4rem;
+  color: var(--light-tertiary);
+}
+
+.customBtn {
+  font-size: 1.4rem;
+  width: 100% !important;
+}
+
+@media (min-width: 37.5em) {
+  .profileCompletionBanner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .profileCompletionContent {
+    flex-direction: row;
+    align-items: center;
+    gap: 2em;
+  }
+}

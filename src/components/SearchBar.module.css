@@ -1,0 +1,96 @@
+/* src/components/common/SearchBar.module.css */
+
+.searchBar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  width: 100%;
+}
+
+/* On tablets and larger, put the input and toggle on the same row */
+@media (min-width: 768px) {
+  .searchBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* --- Input Wrapper --- */
+.searchBarInputWrapper {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 50px; /* Creates the "pill" shape */
+  padding: 1em 1.5em; /* Increased padding */
+  flex-grow: 1;
+  max-width: 45em; /* Changed from 600px to 45em to match the new scale */
+  gap: 1em;
+  transition: border-color 0.3s ease;
+}
+
+.searchBarInputWrapper:focus-within {
+  border-color: var(--color-text-secondary);
+}
+
+.searchBarIcon {
+  color: var(--color-text-secondary);
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.searchBarInput {
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 1.5em; /* Increased font size */
+  width: 100%;
+  outline: none;
+}
+
+.searchBarInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* --- Toggle Buttons --- */
+.searchBarToggle {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border-radius: 50px;
+  border: 1px solid var(--color-border);
+  overflow: hidden; 
+  padding: 0.35em; /* Slight padding to frame the buttons */
+  width: fit-content;
+}
+
+.searchBarToggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: none;
+  padding: 1em 1.5em; /* Increased padding */
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 1.4em; /* Increased from 0.85rem */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.searchBarToggleBtn:hover {
+  color: var(--color-text-primary);
+}
+
+.searchBarToggleBtnActive {
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.searchBarToggleBtnActive:hover {
+  background-color: var(--color-accent);
+}

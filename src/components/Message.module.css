@@ -1,0 +1,24 @@
+.message {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 2em;
+  border-radius: 4px;
+  margin-bottom: 1em;
+  font-size: 1.3em;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 100%;
+  /* text-align: center; */
+  justify-content: center;
+}
+.error {
+  background-color: var(--primary-color);
+  color: var(--secondary);
+  border: 1px solid var(--light-primary);
+}
+.success {
+  background-color: #0c7152;
+  color: var(--secondary);
+  border: 1px solid #10b981;
+}

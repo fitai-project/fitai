@@ -1,0 +1,86 @@
+/* src/components/home/Features.css */
+.features {
+  background-color: var(--color-bg-primary);
+}
+
+.features__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr; /* 1 seule colonne sur mobile */
+  gap: 2em;
+}
+
+/* Sur les écrans de tablette et PC, on passe à 3 colonnes */
+@media (min-width: 768px) {
+  .features__container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-card {
+  background-color: var(--color-bg-secondary);
+  padding: 2.5em;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  transition: all 0.3s ease;
+  width: 100%;
+  cursor: pointer;
+}
+.feature-card:hover {
+  border-color: var(--color-accent);
+  background: linear-gradient(
+    135deg,
+    rgba(225, 29, 46, 0.08) 0%,
+    var(--color-bg-secondary) 100%
+  );
+}
+
+.feature-card__icon {
+  color: var(--color-accent); /* L'icône prend la couleur rouge */
+  margin-bottom: 0.5em;
+}
+
+.feature-card__title {
+  font-size: 2em;
+  letter-spacing: 0.5px;
+}
+
+.feature-card__desc {
+  color: var(--color-text-secondary);
+  font-size: 1.3em;
+  line-height: 1.6;
+}
+
+.feature-card__tags {
+  display: flex;
+  gap: 0.5em;
+  margin-top: auto; /* Pousse les tags tout en bas de la carte */
+  flex-wrap: wrap;
+}
+
+.feature-card__tags span {
+  font-size: 1em;
+  font-family: var(--font-heading);
+  border: 1px solid var(--color-border);
+  padding: 0.25em 0.5em;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 1200px) {
+  .feature-card__title {
+    font-size: 2em;
+  }
+
+  .feature-card__desc {
+    font-size: 1.5em;
+  }
+
+  .feature-card__tags span {
+    font-size: 1em;
+  }
+}

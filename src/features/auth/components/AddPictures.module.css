@@ -1,0 +1,28 @@
+.addPicturesContainer {
+  background-color: #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  color: var(--light-primary);
+  border: 1px solid var(--light-primary);
+  border-style: dashed;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  padding: 4em;
+}
+
+.addPicturesContainer:hover {
+  opacity: 0.8;
+}
+
+.addImg svg {
+  width: 3.5em !important;
+  height: 3.5em !important;
+}
+
+.title {
+  font-size: 1.7rem;
+  font-weight: 600;
+}

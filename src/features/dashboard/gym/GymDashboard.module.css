@@ -1,0 +1,203 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5em;
+  margin: 2em 0;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5em;
+  padding-bottom: 4em;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 3em;
+  min-width: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5em;
+  min-width: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--headline-font);
+  text-transform: uppercase;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-left: 3px solid var(--primary-color);
+  padding-left: 0.7em;
+}
+
+.sectionTitleSm {
+  margin: 0;
+  font-family: var(--headline-font);
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+
+.emptyText {
+  color: var(--light-tertiary);
+  font-size: 1.3rem;
+  background-color: var(--light-neutral);
+  padding: 2em;
+  text-align: center;
+}
+
+/* Profile card */
+.profileCard {
+  background-color: var(--light-neutral);
+  border: 1px solid var(--grey);
+  padding: 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8em;
+}
+
+.addressRow {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 1.4rem;
+  color: var(--light-tertiary);
+}
+
+.addressIcon {
+  color: var(--tertiary);
+  flex-shrink: 0;
+}
+
+.description {
+  color: var(--tertiary);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin: 0;
+}
+
+.subheading {
+  margin: 0 0 0.8em;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: var(--tertiary);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.hoursList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  border-top: 1px solid var(--grey);
+  padding-top: 1em;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  color: var(--secondary-color);
+}
+
+.hoursRowToday {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.chipRow {
+  display: flex;
+  gap: 0.8em;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background-color: var(--grey);
+  color: var(--light-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 0.5em 1em;
+  border-radius: var(--radius-sm);
+}
+
+.sidebarSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+
+.pricingCard {
+  background-color: var(--light-neutral);
+  border: 1px solid var(--grey);
+}
+
+.pricingRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2em 1.5em;
+  border-bottom: 1px solid var(--grey);
+}
+
+.pricingRow:last-child {
+  border-bottom: none;
+}
+
+.pricingLabel {
+  font-size: 1.2rem;
+  color: var(--light-tertiary);
+  text-transform: uppercase;
+}
+
+.pricingValue {
+  font-family: var(--headline-font);
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1.4rem;
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6em;
+}
+
+.photoThumb {
+  aspect-ratio: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--grey);
+}
+
+@media (min-width: 56.5em) {
+  .statsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .layoutGrid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}

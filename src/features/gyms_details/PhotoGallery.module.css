@@ -1,0 +1,135 @@
+/* 1. Main Gallery Layout */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* This is a <section> tag — reset the global `section { padding-top }`
+     rule, which was adding an unwanted gap above the hero image that
+     mainContent's own top padding already accounts for. */
+  padding-top: 0;
+}
+
+/* 2. Hero Image Styling */
+.heroContainer {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer; 
+  transition: opacity 0.2s ease;
+}
+
+.heroImage:hover {
+  opacity: 0.9;
+}
+
+/* Badge and Buttons */
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: #dc2626;
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+}
+
+.favoriteBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.heartIcon {
+  color: #fff;
+  width: 20px;
+  height: 20px;
+}
+
+.photoCount {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* Rangée de vignettes en dessous */
+.thumbnailRow {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.thumbnailBtn {
+  flex-shrink: 0;
+  width: 100px;
+  height: 72px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.thumbnailBtn:hover {
+  opacity: 0.85;
+}
+
+.thumbnailActive {
+  opacity: 1;
+  border-color: #dc2626;
+}
+
+.thumbnailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .heroContainer {
+    height: 320px;
+  }
+
+  .thumbnailBtn {
+    width: 80px;
+    height: 60px;
+  }
+}

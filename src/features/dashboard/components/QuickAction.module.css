@@ -1,0 +1,55 @@
+.actionsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  min-height: 28em;
+}
+
+.actionRow:hover .actionIconContainer {
+  background-color: var(--primary-color);
+}
+
+.panelTitle {
+  color: var(--light-primary);
+  font-size: 1.6em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.actionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  text-decoration: none;
+  color: var(--light-primary);
+}
+
+.actionIconContainer {
+  background-color: #353534;
+  padding: 1em;
+  transition: all 0.15s ease-in-out;
+}
+
+.actionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4em;
+  height: 4em;
+  border-radius: 4px;
+  color: var(--secondary-color);
+  flex-shrink: 0;
+}
+
+.actionLabel {
+  font-size: 1.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--secondary-color);
+}

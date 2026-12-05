@@ -1,0 +1,32 @@
+/* src/components/gyms/GymGrid.module.css */
+
+/* Base mobile layout: 1 column */
+.gymGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+/* Tablet layout: 2 columns */
+@media (min-width: 768px) {
+  .gymGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop layout: 3 columns */
+@media (min-width: 1024px) {
+  .gymGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Empty state styling */
+.gymGridEmpty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--color-text-secondary);
+  font-size: 1.5rem;
+  grid-column: 1 / -1; /* Forces the empty message to span all columns */
+}

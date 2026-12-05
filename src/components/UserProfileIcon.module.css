@@ -1,0 +1,106 @@
+.userProfileContainer {
+  width: 6em;
+  height: 6em;
+  border-radius: 50%;
+  border: 2px solid var(--light-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.5em;
+  position: relative;
+  transition: all 0.15s ease-in-out;
+}
+
+.userProfileIcon {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.userProfileContainer:hover {
+  border-color: var(--primary-color);
+}
+
+.userProfileContainer:hover .userProfileImg {
+  scale: 1.05;
+}
+
+.userProfileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: scale 0.15s ease-in-out;
+}
+
+.popupProfile {
+  position: absolute; /* était fixed */
+  top: calc(100% + 2em);
+  right: 0;
+  max-width: 30em;
+  background-color: var(--light-neutral);
+  border: 1px solid var(--grey);
+  font-weight: 600;
+  padding: 0.5em 0;
+  width: 30em;
+  z-index: 1000; /* pour s'assurer qu'il passe au-dessus du reste du contenu */
+}
+
+.popupProfileInfo {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  padding: 1em 1.5em;
+  border-bottom: 1px solid var(--grey);
+}
+
+.userProfileIconCustom {
+  width: 6em;
+  height: 6em;
+}
+
+.userProfileData {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.username {
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.userRole {
+  color: var(--light-primary);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.popupProfileActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  border-bottom: 1px solid var(--grey);
+  margin-top: 0.5em;
+}
+
+.popupProfileLogout {
+  color: var(--primary-color);
+  text-transform: uppercase;
+  padding: 1em 1.5em;
+  font-size: 1.3rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.popupProfileLogout:hover {
+  background-color: rgba(227, 30, 36, 0.1);
+}

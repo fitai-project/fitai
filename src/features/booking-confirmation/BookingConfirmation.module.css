@@ -1,0 +1,28 @@
+.pageWrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-primary);
+}
+
+.mainContent {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 100px 1.5em 3em 1.5em;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.3em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  margin-bottom: 0.3em;
+}
+
+.sectionSubtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.95em;
+  margin-bottom: 1.5em;
+}

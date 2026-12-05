@@ -1,0 +1,124 @@
+.roleCardOuter {
+  position: relative;
+  transition: all 0.15s ease-in-out;
+  height: 100%;
+  filter: drop-shadow(1px 0 0 var(--light-neutral))
+    drop-shadow(-1px 0 0 var(--light-neutral))
+    drop-shadow(0 1px 0 var(--light-neutral))
+    drop-shadow(0 -1px 0 var(--light-neutral));
+  transition: filter 0.15s ease-in-out;
+}
+
+.roleCardOuter:hover {
+  filter: drop-shadow(1px 0 0 var(--primary-color))
+    drop-shadow(-1px 0 0 var(--primary-color))
+    drop-shadow(0 1px 0 var(--primary-color))
+    drop-shadow(0 -1px 0 var(--primary-color));
+}
+
+.roleCardOuter:has(input:checked) {
+  filter: drop-shadow(1px 0 0 var(--primary-color))
+    drop-shadow(-1px 0 0 var(--primary-color))
+    drop-shadow(0 1px 0 var(--primary-color))
+    drop-shadow(0 -1px 0 var(--primary-color));
+}
+
+.roleCard:has(input:checked) .roleCardOverlay {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.roleCard {
+  position: relative;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%
+  );
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  padding: 3.5em 3em;
+  min-width: 0;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+}
+
+.roleCardBg {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  z-index: -2;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.roleCardOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  transition: background-color 0.15s ease-in-out;
+  z-index: -1;
+}
+
+.roleCard:hover .roleCardOverlay {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.icon {
+  padding: 1.5em;
+  background-color: var(--light-neutral);
+  width: fit-content;
+  border: 1px solid var(--light-tertiary);
+  overflow: hidden;
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+}
+
+.hide {
+  display: none;
+}
+
+.roleTitle {
+  font-size: 3em;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  position: relative;
+  z-index: 1;
+}
+
+.roleDescription {
+  font-size: 1.5em;
+  color: var(--light-tertiary);
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 56.25em) {
+  .roleContainer {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .roleCard {
+    padding: 4.5em 3.5em;
+    gap: 2em;
+  }
+
+  .icon {
+    padding: 2em;
+  }
+
+  .roleTitle {
+    font-size: 4em;
+  }
+
+  .roleDescription {
+    font-size: 1.75em;
+  }
+}

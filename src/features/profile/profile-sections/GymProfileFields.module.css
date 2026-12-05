@@ -1,0 +1,56 @@
+.gymImageSection {
+  margin-bottom: 2.5em;
+}
+
+.gymImageSection,
+.videoSection,
+.generalInformation,
+.hoursSection,
+.tarification,
+.equipmentSection {
+  align-self: flex-start;
+  width: 100%;
+}
+
+.customHeader {
+  margin-bottom: 1em;
+}
+
+.imagesGridContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1em;
+}
+
+.info {
+  color: var(--tertiary);
+  font-size: 1rem;
+  font-style: italic;
+  margin-top: 0.8em;
+}
+
+.videoSection {
+  margin-bottom: 2.5em;
+}
+
+.generalInformation {
+  margin-bottom: 2.5em;
+}
+
+.hoursSection {
+  margin-bottom: 2.5em;
+}
+
+.tarification {
+  margin-bottom: 2.5em;
+}
+
+.equipmentSection {
+  margin-bottom: 2.5em;
+}
+
+@media (max-width: 56.25em) {
+  .imagesGridContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

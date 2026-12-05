@@ -1,0 +1,131 @@
+:global(.pageWrapper) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+:global(.authScreen) {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:global(.formSide) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+:global(.authContainer) {
+  max-width: 55em;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background-color: #1a1a1a;
+  padding: 2.5em 2.5em;
+  border-top: 3px solid var(--primary-color);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3em;
+}
+
+.recoverLink {
+  text-transform: uppercase;
+  color: var(--primary-color);
+  font-size: 1.8em;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.recoverLink:hover {
+  opacity: 0.8;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background-image: url(../../assets/BackgorundAuth.png);
+  background-size: cover;
+  filter: blur(2px) brightness(0.8);
+  z-index: -1;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  margin: 3em 0;
+}
+
+.dividerText {
+  color: var(--tertiary);
+  font-size: 1.5em;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--dark-grey);
+}
+
+:global(.additionalLinkContainer) {
+  font-size: 1.5em;
+  margin-top: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+:global(.additionalLinkMssg) {
+  color: var(--tertiary);
+}
+
+:global(.additionalLink) {
+  display: inline-block;
+  font-weight: 800;
+  border-bottom: 1px solid var(--primary-color);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+:global(.additionalLink:hover) {
+  color: var(--primary-color);
+  transform: scale(1.1);
+}
+
+.googleLink {
+  display: block;
+  width: 100%;
+}
+
+.fullWidthButton {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .background {
+    clip-path: polygon(0 0, 55% 0, 45% 100%, 0 100%);
+    filter: blur(0) brightness(1);
+    background-size: contain;
+  }
+
+  :global(.authScreen) {
+    flex-direction: row;
+  }
+
+  :global(.formSide) {
+    width: 50%;
+    margin-left: 50%;
+  }
+}

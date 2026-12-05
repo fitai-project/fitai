@@ -1,0 +1,222 @@
+// FitAI — schéma complet (14 tables), généré depuis backup_file.sql
+// À coller directement sur https://dbdiagram.io (Import > DBML, ou zone "Add table" > coller)
+
+Table users {
+  id_user integer [pk, increment]
+  full_name varchar(100) [not null]
+  email varchar(150) [not null, unique]
+  password_hash varchar(255)
+  telephone varchar(20)
+  city varchar(100)
+  role varchar(20) [note: "CHECK: pratiquant | coach | salle"]
+  created_at timestamp [default: `now()`]
+  bio text
+  avatar_url text
+  completion_percentage integer [default: 0]
+  is_searchable boolean [not null, default: false]
+
+  Note: "Table centrale — un seul rôle par utilisateur"
+}
+
+Table coach_profiles {
+  id_coach integer [pk, increment]
+  id_user integer [not null, unique]
+  specialite "text[]"
+  status varchar(20) [default: 'pending']
+  price_per_session numeric
+  session_duration integer
+
+  Note: "Extension 1-1 de users (role = coach)"
+}
+
+Table availabilities {
+  id_availabity integer [pk, increment]
+  id_user integer [not null]
+  day_of_week varchar(20) [not null]
+  time_slot varchar(20) [not null]
+  start_time time
+  end_time time
+  created_at timestamp [default: `now()`]
+}
+
+Table certifications {
+  id_certification integer [pk, increment]
+  id_user integer [not null]
+  file_name varchar(255) [not null]
+  file_path text [not null]
+  uploaded_at timestamp [default: `now()`]
+}
+
+Table bookings {
+  id_booking integer [pk, increment]
+  id_user integer [not null, note: "pratiquant demandeur"]
+  id_coach integer [not null]
+  booking_date date [not null]
+  start_time time
+  end_time time
+  status varchar(20) [default: 'pending', note: "pending | confirmed | cancelled"]
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (id_coach, booking_date, start_time) [unique, note: "partiel: WHERE status='confirmed' — unique_confirmed_booking"]
+  }
+}
+
+Table gyms {
+  id_gym integer [pk, increment]
+  id_user integer [not null, unique]
+  adresse varchar(255)
+  annual_subscription_price numeric [note: "legacy, non utilisé — voir gym_pricing"]
+  video_url varchar(300)
+  opening_hours jsonb [note: "activement utilisé (gymRoutes.js, userRoutes.js, searchRoutes.js, completionPercentage.js) — la table gym_opening_hours, elle, n'est référencée nulle part dans le code"]
+  description text
+  price_per_year numeric(10,2) [note: "legacy, non utilisé — voir gym_pricing"]
+  equipment "text[]" [default: `'{}'`]
+
+  Note: "Extension 1-1 de users (role = salle)"
+}
+
+Table gym_photos {
+  id_photo integer [pk, increment]
+  id_gym integer
+  photo_url varchar(255)
+  display_order integer [default: 0]
+  created_at timestamp [default: `now()`]
+}
+
+Table gym_pricing {
+  id_pricing integer [pk, increment]
+  id_gym integer [not null]
+  duration varchar(20) [not null]
+  price numeric(10,2) [not null]
+
+  indexes {
+    (id_gym, duration) [unique]
+  }
+}
+
+Table gym_opening_hours {
+  id_hour integer [pk, increment]
+  id_user integer [not null]
+  day_of_week smallint [not null]
+  start_time time [not null]
+  end_time time [not null]
+
+  Note: "Table morte : jamais lue ni écrite par le code applicatif. Les horaires réels transitent par gyms.opening_hours (JSONB)."
+}
+
+Table gym_classes {
+  id_class integer [pk, increment]
+  id_gym integer [not null]
+  id_coach integer [note: "coach animateur, optionnel"]
+  name varchar(100) [not null]
+  start_time timestamp [not null]
+  end_time timestamp [not null]
+  capacity_total integer [not null]
+  created_at timestamp [default: `now()`]
+}
+
+Table class_reservations {
+  id_reservation integer [pk, increment]
+  id_class integer [not null]
+  id_user integer [not null]
+  status varchar(20) [not null, default: 'confirmed']
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (id_class, id_user) [unique]
+  }
+}
+
+Table gym_subscriptions {
+  id_subscription integer [pk, increment]
+  id_user integer [not null]
+  id_gym integer [not null]
+  duration varchar(20) [not null]
+  status varchar(20) [not null, default: 'active']
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (id_user, id_gym) [unique]
+  }
+}
+
+Table favorites {
+  id_favorite integer [pk, increment]
+  id_user integer [not null]
+  id_gym integer [note: "exclusif avec id_coach — CHECK favorites_target_check"]
+  id_coach integer [note: "exclusif avec id_gym — CHECK favorites_target_check"]
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (id_user, id_gym) [unique]
+    (id_user, id_coach) [unique]
+  }
+}
+
+Table reviews {
+  id_review integer [pk, increment]
+  id_provider integer [not null, note: "coach ou salle noté"]
+  id_reviewer integer [not null, note: "auteur de l'avis"]
+  rating smallint [not null, note: "CHECK 1-5"]
+  comment text
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (id_provider, id_reviewer) [unique]
+  }
+}
+
+// --- Relations ---
+
+Ref: coach_profiles.id_user > users.id_user
+Ref: availabilities.id_user > users.id_user [delete: cascade]
+Ref: certifications.id_user > users.id_user [delete: cascade]
+Ref: bookings.id_user > users.id_user [delete: cascade]
+Ref: bookings.id_coach > users.id_user [delete: cascade]
+Ref: gyms.id_user > users.id_user
+Ref: gym_photos.id_gym > gyms.id_gym
+Ref: gym_pricing.id_gym > gyms.id_gym [delete: cascade]
+Ref: gym_opening_hours.id_user > users.id_user [delete: cascade]
+Ref: gym_classes.id_gym > gyms.id_gym [delete: cascade]
+Ref: gym_classes.id_coach > users.id_user [delete: set null]
+Ref: class_reservations.id_class > gym_classes.id_class [delete: cascade]
+Ref: class_reservations.id_user > users.id_user [delete: cascade]
+Ref: gym_subscriptions.id_user > users.id_user [delete: cascade]
+Ref: gym_subscriptions.id_gym > gyms.id_gym [delete: cascade]
+Ref: favorites.id_user > users.id_user [delete: cascade]
+Ref: favorites.id_gym > gyms.id_gym [delete: cascade]
+Ref: favorites.id_coach > users.id_user [delete: cascade]
+Ref: reviews.id_provider > users.id_user [delete: cascade]
+Ref: reviews.id_reviewer > users.id_user [delete: cascade]
+
+// --- Groupes visuels (facultatif, dbdiagram.io les colore automatiquement) ---
+
+TableGroup identite {
+  users
+}
+
+TableGroup coach {
+  coach_profiles
+  availabilities
+  certifications
+  bookings
+}
+
+TableGroup salle {
+  gyms
+  gym_photos
+  gym_pricing
+  gym_opening_hours
+}
+
+TableGroup abonnement_collectif {
+  gym_subscriptions
+  gym_classes
+  class_reservations
+}
+
+TableGroup transverse {
+  favorites
+  reviews
+}

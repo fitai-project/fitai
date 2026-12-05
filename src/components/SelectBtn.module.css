@@ -1,0 +1,31 @@
+.radioGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  border-radius: 2px;
+  background-color: var(--dark-grey);
+}
+
+.radioGroup button {
+  flex: 1;
+  padding: 1em 0;
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-size: 1.2em;
+  cursor: pointer;
+  border-radius: 5px;
+  color: var(--tertiary);
+  transition: all 0.15s ease-in-out;
+}
+
+.radioGroup button:hover {
+  color: var(--secondary);
+}
+
+:global(.active) {
+  background-color: var(--primary-color) !important;
+  color: var(--secondary) !important;
+}

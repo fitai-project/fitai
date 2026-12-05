@@ -1,0 +1,35 @@
+.imagePreview {
+  position: relative;
+  max-height: 20em;
+}
+
+.gymImg {
+  transition: all 0.15s ease-in-out;
+  object-fit: cover;
+  height: 100%;
+}
+
+.imagePreview:hover .gymImg {
+  scale: 1.01;
+}
+.closeBtn {
+  display: inline-block;
+  position: absolute;
+  top: 1em;
+  right: 1em;
+  color: white;
+  padding: 1.5em 1em;
+  background-color: var(--primary-color);
+  cursor: pointer;
+  transition: opacity 0.15s ease-in-out;
+}
+
+.closeBtn:hover {
+  opacity: 0.8;
+}
+
+@media (min-width: 56.5em) {
+  .imagePreview {
+    max-height: 35em;
+  }
+}

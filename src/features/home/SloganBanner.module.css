@@ -1,0 +1,30 @@
+/* src/components/home/SloganBanner.css */
+.slogan-banner {
+  background-color: var(--color-bg-primary);
+  padding: 4em 2em;
+  text-align: center;
+}
+
+.slogan-banner__text {
+  font-size: clamp(2em, 5vw, 4.5em);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Le conteneur du mot REDLINE */
+.slogan-banner__text span {
+  position: relative;
+  display: inline-block;
+}
+
+/* Le petit trait rouge de soulignement */
+.slogan-banner__text span::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-accent);
+}

@@ -1,0 +1,48 @@
+.progressBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+}
+
+.barContainer {
+  width: 100%;
+  background-color: var(--grey);
+  padding: 0.5em 0;
+  position: relative;
+}
+
+.barFill {
+  background-color: var(--primary-color);
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  transition: width 0.15s ease-in-out;
+}
+
+.message {
+  text-transform: uppercase;
+  font-family: var(--primary-font);
+  color: var(--light-primary);
+  font-size: 1.45em;
+}
+
+.moreInfo {
+  color: var(--light-primary);
+  font-size: 1.2em;
+  margin-top: 0.5em;
+}
+
+.customHeader {
+  margin: 0;
+}
+
+@media (min-width: 56.5em) {
+  .moreInfo {
+    font-size: 1.4em;
+  }
+
+  .message {
+    font-size: 1.55em;
+  }
+}

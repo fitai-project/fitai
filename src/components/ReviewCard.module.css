@@ -1,0 +1,35 @@
+.card {
+  background-color: #141414;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0;
+}
+
+.date {
+  color: #737373;
+  font-size: 13px;
+}
+
+.comment {
+  color: #b3b3b3;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}

@@ -1,0 +1,198 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5em;
+  margin: 2em 0;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5em;
+  padding-bottom: 4em;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 3em;
+  min-width: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5em;
+  min-width: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--headline-font);
+  text-transform: uppercase;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-left: 3px solid var(--primary-color);
+  padding-left: 0.7em;
+}
+
+.sectionTitleSm {
+  margin: 0;
+  font-family: var(--headline-font);
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.viewAllLink {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+
+.statusBadge {
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  padding: 0.3em 0.9em;
+  flex-shrink: 0;
+}
+
+.emptyText {
+  color: var(--light-tertiary);
+  font-size: 1.3rem;
+  background-color: var(--light-neutral);
+  padding: 2em;
+  text-align: center;
+}
+
+/* Sidebar profile snapshot */
+.profileCard {
+  background-color: var(--light-neutral);
+  border: 1px solid var(--grey);
+  padding: 1.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+
+.profileCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.profileAvatar {
+  width: 5em;
+  height: 5em;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profileName {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.profileCity {
+  font-size: 1.2rem;
+  color: var(--tertiary);
+}
+
+.tagRow {
+  display: flex;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background-color: var(--grey);
+  color: var(--light-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 0.35em 0.9em;
+  border-radius: var(--radius-sm);
+}
+
+.profileCardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--grey);
+  padding-top: 1.2em;
+}
+
+.profileCardLabel {
+  font-size: 1.2rem;
+  color: var(--tertiary);
+  text-transform: uppercase;
+}
+
+.profileCardPrice {
+  font-family: var(--headline-font);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.availabilityRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 1.2rem;
+  color: var(--light-tertiary);
+}
+
+.dotOk,
+.dotWarn {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotOk {
+  background-color: var(--cyan);
+}
+
+.dotWarn {
+  background-color: var(--tertiary);
+}
+
+.sidebarSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+}
+
+@media (min-width: 56.5em) {
+  .statsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .layoutGrid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}

@@ -1,0 +1,53 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 1.8rem;
+  color: var(--light-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.day {
+  width: 6em;
+  height: 3em;
+
+  border: 1px solid var(--light-neutral);
+  background: var(--light-neutral);
+  color: var(--secondary);
+
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.day.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.dayButton {
+  font-size: 1.5rem;
+}
+
+.customHeader {
+  color: var(--light-primary);
+  margin: 0;
+}
+
+@media (min-width: 56.5em) {
+  .dayButton {
+    font-size: 1.8em;
+    flex: 1fr;
+  }
+}

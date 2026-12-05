@@ -1,0 +1,53 @@
+.starRating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.filled {
+  color: #dc2626;
+}
+
+.half {
+  color: #dc2626;
+  opacity: 0.5;
+}
+
+.empty {
+  color: #3a3a3a;
+}
+
+.text {
+  color: #a0a0a0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Tailles */
+.sm .stars {
+  font-size: 12px;
+}
+.sm .text {
+  font-size: 12px;
+}
+
+.md .stars {
+  font-size: 16px;
+}
+.md .text {
+  font-size: 15px;
+}
+
+.lg .stars {
+  font-size: 20px;
+}
+.lg .text {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}

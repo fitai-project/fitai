@@ -1,0 +1,10 @@
+.statusIndicatorContainer {
+  padding: 0.5em 1em;
+  color: var(--secondary-color);
+  text-align: center;
+}
+
+.status {
+  text-transform: uppercase;
+  font-weight: 600;
+}

@@ -1,0 +1,99 @@
+.main {
+  padding: 12em 2em 3em;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
+  gap: 1.5em;
+  margin-bottom: 2.5em;
+}
+
+.tabs {
+  display: flex;
+  gap: 2em;
+  border-bottom: 1px solid var(--grey);
+  margin-bottom: 2em;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  color: var(--tertiary);
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  padding: 0 0 0.75em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--secondary-color);
+}
+
+.tabActive {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.tabBadge {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+  padding: 0.1em 0.6em;
+  border-radius: var(--radius-sm);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5em;
+  text-align: center;
+  padding: 4em 2em;
+  color: var(--light-tertiary);
+  font-size: 1.5rem;
+}
+
+.emptyIcon {
+  color: var(--grey);
+}
+
+.statusBadge {
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  padding: 0.3em 0.9em;
+  flex-shrink: 0;
+}
+
+.customBtn {
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.confirmText {
+  color: var(--light-tertiary);
+  font-size: 1.3rem;
+  margin-right: 0.25em;
+}
+
+@media (min-width: 56.5em) {
+  .tab {
+    font-size: 2rem;
+  }
+}

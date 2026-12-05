@@ -1,0 +1,80 @@
+.resultsHeader {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.resultsHeaderContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 16px;
+}
+
+.resultsHeaderTitle {
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.resultsHeaderSort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.resultsHeaderSortLabel {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.resultsHeaderSortBtn {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm, 4px);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.resultsHeaderSortBtn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-text-secondary);
+}
+
+.resultsHeaderSortWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.resultsHeaderSortBtn {
+  padding-right: 2.8em;
+  cursor: pointer;
+}
+
+.resultsHeaderSortBtn option {
+  background-color: var(--neutral);
+  color: var(--secondary);
+}
+
+.resultsHeaderSortIcon {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}

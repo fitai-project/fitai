@@ -1,0 +1,125 @@
+.main {
+  padding: 12em 2em 3em;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 2em;
+  border-bottom: 1px solid var(--grey);
+  margin-bottom: 2em;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  color: var(--tertiary);
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  padding: 0 0 0.75em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--secondary-color);
+}
+
+.tabActive {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.tabBadge {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+  padding: 0.1em 0.6em;
+  border-radius: var(--radius-sm);
+}
+
+.subTabs {
+  display: flex;
+  gap: 1em;
+  margin-bottom: 1.5em;
+}
+
+.subTab {
+  background: transparent;
+  border: 1px solid var(--grey);
+  color: var(--tertiary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  padding: 0.5em 1.1em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.subTab:hover {
+  color: var(--secondary-color);
+}
+
+.subTabActive {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5em;
+  text-align: center;
+  padding: 4em 2em;
+  color: var(--light-tertiary);
+  font-size: 1.5rem;
+}
+
+.emptyCta {
+  font-size: 1.4rem;
+}
+
+.statusBadge {
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  padding: 0.3em 0.9em;
+  flex-shrink: 0;
+}
+
+.customBtn {
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.confirmText {
+  color: var(--light-tertiary);
+  font-size: 1.3rem;
+  margin-right: 0.25em;
+}
+
+@media (min-width: 56.5em) {
+  .tab {
+    font-size: 2rem;
+  }
+}

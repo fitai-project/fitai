@@ -1,0 +1,31 @@
+.uploadCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5em 2em;
+  background-color: #2a2a2a;
+}
+
+.leftSide {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.upload,
+.btn {
+  color: var(--light-primary);
+}
+
+.btn {
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn:hover {
+  color: #f39488;
+}
+
+.fileName {
+  font-size: 1.55rem;
+}

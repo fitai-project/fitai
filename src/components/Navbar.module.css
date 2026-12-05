@@ -1,0 +1,166 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(10, 10, 10, 0.85); /* Fond noir semi-transparent */
+  backdrop-filter: blur(10px); /* Effet de flou sur ce qui passe derrière */
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1000;
+}
+
+.navbarContainer {
+  max-width: 140em;
+  margin: 0 auto;
+  padding: 2em 2em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbarBrand {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.navbarLogo {
+  width: 10em;
+}
+
+.navbarLinks {
+  display: none;
+  gap: 2em;
+  font-size: 1.5em;
+}
+
+.navbarActions {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+}
+
+.menuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75em;
+  height: 2.75em;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(10, 10, 10, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobileLink {
+  padding: 1.4em 2em;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 1.5em;
+  font-weight: 500;
+}
+
+.mobileLink:last-child {
+  border-bottom: none;
+}
+
+.mobileLinkActive {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .menuToggle,
+  .mobileMenu {
+    display: none;
+  }
+}
+
+.favoriteLink {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  transition: color 0.3s ease;
+}
+
+.favoriteLink:hover {
+  color: var(--color-text-primary);
+}
+
+.favoriteLinkActive {
+  color: var(--color-accent);
+}
+
+.favoriteLinkActive svg {
+  fill: currentColor;
+}
+
+/* Styling the UserProfileIcon Popup */
+.userProfileBtns {
+  padding: 1em 1.5em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: 1.3em;
+  text-transform: uppercase;
+  transition: all 0.15s ease-in-out;
+}
+
+.userProfileBtns:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.userProfileBtns:hover svg {
+  color: var(--primary-color) !important;
+}
+
+.icons svg {
+  color: var(--light-primary) !important;
+  transition: all 0.15s ease-in-out;
+}
+
+/* On affiche les liens uniquement sur les écrans plus grands (tablettes/PC) */
+@media (min-width: 768px) {
+  .navbarLinks {
+    display: flex;
+  }
+}
+
+.navbarLink {
+  color: var(--color-text-secondary);
+  font-size: 0.9em;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbarLink:hover {
+  color: var(--color-text-primary);
+}
+
+/* Le style qui s'applique automatiquement quand le NavLink est actif */
+.navbarLinkActive {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.navButton {
+  font-size: 1.3em !important;
+}
+
+@media (max-width: 480px) {
+  .navButton {
+    font-size: 1.1em !important;
+  }
+}

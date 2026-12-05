@@ -1,0 +1,140 @@
+.header {
+  padding-top: 5em;
+}
+
+.main {
+  padding: 4em 0;
+}
+
+.sectionBar {
+  padding: 0;
+}
+
+.customHeader {
+  border-left: 5px solid var(--primary-color);
+  padding-left: 1em;
+}
+
+.profileContainer {
+  display: flex;
+  align-items: center;
+  gap: 2.5em;
+}
+
+.aboutProfile {
+  font-size: 1.2em;
+  color: var(--light-primary);
+}
+
+.aboutContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.aboutContainer button {
+  font-size: 1.3em;
+  max-width: 20em;
+}
+
+.bioCoach {
+  padding-bottom: 4em;
+}
+
+.customInputField {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.customInputField input {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.customInputField input:focus {
+  border: none;
+  border-left: 3px solid var(--primary-color);
+}
+
+.customInputField .priceIndicator {
+  display: inline-block;
+  background-color: var(--light-neutral);
+  color: var(--light-primary);
+  font-size: 1.2em;
+}
+
+:global(.uploadCertificationContainer) {
+  background-color: var(--light-neutral);
+  align-items: center;
+  padding: 3em 0;
+  border: 2px solid var(--grey);
+  border-style: dashed;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+:global(.uploadCertificationContainer:hover) {
+  opacity: 0.8;
+}
+
+:global(.icon) {
+  color: var(--light-primary);
+}
+
+:global(.fileInput) {
+  display: none;
+}
+
+:global(.uploadContent) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+}
+
+:global(.title) {
+  font-size: 1.4em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 1em;
+}
+
+:global(.detail) {
+  color: var(--light-primary);
+  font-size: 1.2em;
+}
+
+.uploadedFilesContainer {
+  margin-top: 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.scheduleContainer {
+  margin-top: 1.5em;
+}
+
+.btnContainer {
+  padding: 2em 0;
+  display: flex;
+}
+
+.customSubmitBtn {
+  width: 100%;
+  align-self: flex-end;
+}
+
+@media (min-width: 56.5em) {
+  .btnContainer {
+    align-items: flex-end;
+  }
+
+  .uploadCertificationContainer {
+    padding: 5em 0;
+  }
+
+  .aboutProfile {
+    font-size: 1.5rem;
+  }
+}

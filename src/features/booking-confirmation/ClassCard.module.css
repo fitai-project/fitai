@@ -1,0 +1,113 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1.2em 1.5em;
+  margin-bottom: 1em;
+  transition: opacity 0.2s ease;
+}
+
+.cardFull {
+  opacity: 0.55;
+}
+
+.mainInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 1.1em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.meta {
+  display: flex;
+  gap: 1em;
+  color: var(--color-text-secondary);
+  font-size: 0.9em;
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.capacityBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-width: 140px;
+}
+
+.capacityLabel {
+  font-size: 0.9em;
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+.barTrack {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.barOk {
+  background-color: var(--color-text-secondary);
+}
+
+.barWarning {
+  background-color: #f59e0b;
+}
+
+.barFull {
+  background-color: var(--color-accent);
+}
+
+.bookBtn, .fullBtn, .bookedBtn {
+  font-family: var(--font-heading);
+  font-size: 0.9em;
+  padding: 0.7em 1.4em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.bookBtn {
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+}
+
+.fullBtn {
+  background-color: var(--color-border);
+  color: var(--color-text-secondary);
+  border: none;
+  cursor: not-allowed;
+}
+
+.bookedBtn {
+  background: none;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  cursor: not-allowed;
+}

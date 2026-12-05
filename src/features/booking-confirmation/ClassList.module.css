@@ -1,0 +1,10 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.state {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 3em 1em;
+}

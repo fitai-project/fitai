@@ -1,0 +1,123 @@
+/* src/components/home/LocationsSection.css */
+.locations {
+  padding: var(--spacing-section) 2em;
+  background-color: var(--color-bg-primary);
+}
+
+.locations__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* Empilé sur mobile */
+  gap: 4em;
+  align-items: center;
+}
+
+/* Sur écran moyen et grand, on passe en deux colonnes */
+@media (min-width: 992px) {
+  .locations__container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.locations__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.locations__title {
+  font-size: clamp(2em, 4vw, 3.5em);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.locations__title--highlight {
+  color: var(--color-accent);
+}
+
+.locations__desc {
+  color: var(--color-text-secondary);
+  font-size: 1em;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.locations__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.locations__list li {
+  font-family: var(--font-heading);
+  font-size: 1.1em;
+  letter-spacing: 1px;
+}
+
+.locations__visual {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Le conteneur de l'image */
+.locations__map-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+}
+
+/* L'image elle-même */
+.locations__map-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: contain; /* Assure que l'image remplit bien la zone sans se déformer */
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  display: block;
+}
+/* Le petit badge en bas à droite de la carte */
+.locations__badge {
+  position: absolute;
+  bottom: -1.5em;
+  right: -1.5em;
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  padding: 1.25em;
+  font-family: var(--font-heading);
+  font-size: 0.9em;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+/* Pour éviter que le badge ne dépasse de l'écran sur mobile */
+@media (max-width: 768px) {
+  .locations__badge {
+    bottom: 0;
+    right: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .locations__desc {
+    font-size: 1.25em;
+  }
+
+  .locations__list li {
+    font-size: 1.35em;
+  }
+
+  .locations__badge {
+    font-size: 1.1em;
+  }
+}

@@ -1,0 +1,54 @@
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.pageHeaderBreadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pageHeaderCrumbWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageHeaderCrumb {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pageHeaderCrumbLink {
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
+}
+
+.pageHeaderCrumbLink:hover {
+  color: var(--color-text-primary);
+}
+
+.pageHeaderCrumbActive {
+  color: var(--color-text-primary);
+}
+
+.pageHeaderSeparator {
+  color: var(--color-text-secondary);
+}
+
+.pageHeaderTitle {
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 1px;
+}

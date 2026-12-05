@@ -1,0 +1,160 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 3rem; /* Mobile size */
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 1em; /* 0.9em → 1em */
+  color: var(--color-text-secondary);
+  flex-wrap: wrap;
+}
+
+.ratingWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.starIcon {
+  color: var(--color-accent);
+  width: 18px;
+  height: 18px;
+}
+
+.rating {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.reviewLink {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1.1rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.reviewLink:hover {
+  color: var(--color-text-primary);
+}
+
+.separator {
+  color: var(--color-border);
+}
+
+.locationWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.pinIcon {
+  width: 18px; /* 16px → 18px */
+  height: 18px;
+  color: var(--color-text-secondary);
+}
+
+/* Default mobile visibility states */
+.locationDesktop {
+  display: none;
+}
+
+.locationMobile {
+  display: inline;
+}
+
+.fullAddressRow {
+  display: none; /* Hidden on mobile */
+}
+
+.tagsContainer {
+  margin-top: 0.5em;
+}
+
+.tagsDesktop {
+  display: none; /* Hidden on mobile */
+}
+
+.tagsMobile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+}
+
+.tag,
+.tagMore {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: 0.5em 0.9em; /* légèrement plus généreux pour accompagner le texte plus grand */
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tagMore {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tagMore:hover {
+  background-color: var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 3em; /* 2.8em → 3em */
+  }
+
+  .locationDesktop {
+    display: inline;
+  }
+
+  .locationMobile {
+    display: none;
+  }
+
+  .fullAddressRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--color-text-secondary);
+    font-size: 1em; /* 0.9em → 1em */
+  }
+
+  .pinIconSmall {
+    width: 18px; /* 16px → 18px */
+    height: 18px;
+    color: var(--color-accent);
+  }
+
+  .tagsDesktop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+  }
+
+  .tagsMobile {
+    display: none;
+  }
+}

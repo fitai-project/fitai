@@ -1,0 +1,17 @@
+.disponibilityFields {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.tarification,
+.specialites,
+.certifications,
+.disponiblity {
+  align-self: flex-start;
+  width: 100%;
+}
+
+.uploadedFilesContainer {
+  margin-top: 2em;
+}

@@ -1,0 +1,206 @@
+.widget {
+  background-color: #141414;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Calendrier */
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.dayLabel {
+  color: #737373;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+.dayCell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #d4d4d4;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.dayCell:hover:not(:disabled) {
+  background-color: #262626;
+}
+
+.dayCell.selected {
+  background-color: #dc2626;
+  color: #fff;
+}
+
+.dayCell:disabled {
+  color: #333;
+  cursor: not-allowed;
+}
+
+/* Créneaux */
+.slotsLabel {
+  color: #a0a0a0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.slotsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.slot {
+  background-color: #1f1f1f;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 12px;
+  color: #d4d4d4;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.slot:hover {
+  border-color: #dc2626;
+}
+
+.slotSelected {
+  border-color: #dc2626;
+  color: #dc2626;
+  background-color: rgba(220, 38, 38, 0.08);
+}
+
+/* A créneau this pratiquant already sent a pending request for */
+.slotRequested {
+  border-color: #2352ba;
+  color: #2352ba;
+  background-color: rgba(35, 82, 186, 0.1);
+  cursor: not-allowed;
+}
+
+.slotRequested:hover {
+  border-color: #2352ba;
+}
+
+.slotRequestedLabel {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+.noSlots {
+  grid-column: span 2;
+  color: #737373;
+  font-size: 13px;
+  text-align: center;
+  padding: 12px;
+  margin: 0;
+}
+
+.slotsLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Total + bouton */
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #262626;
+  color: #a0a0a0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.totalPrice {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.confirmBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+.confirmBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Success state: replaces the widget's content in place, right where the
+   pratiquant is already looking, instead of a banner at the top of the page */
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 12px 4px 4px;
+}
+
+.successIcon {
+  color: #10b981;
+}
+
+.successTitle {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.successText {
+  color: #a0a0a0;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.successBtn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}

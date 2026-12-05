@@ -1,0 +1,101 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto;
+  gap: 1em;
+}
+
+.icon svg {
+  color: var(--light-primary) !important;
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.item,
+.addCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7em;
+  border: 4px solid var(--grey);
+  background-color: #2a2a2a;
+  border: none;
+  padding: 1.5em 2em;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.item:hover,
+.addCard:hover {
+  opacity: 0.8;
+}
+
+.item:active {
+  transform: scale(0.95);
+}
+
+.selected {
+  border: 1px solid var(--grey);
+  background-color: var(--primary-color);
+}
+
+.selected svg {
+  color: var(--secondary-color) !important;
+}
+
+.label {
+  text-transform: uppercase;
+  color: var(--secondary-color);
+  font-family: var(--primary-font);
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.addCard {
+  border: 2px solid rgba(222, 182, 177, 0.3);
+  border-style: dashed;
+}
+
+.addCard .icon {
+  font-size: 1.8em;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--tertiary);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.customInputCard {
+  background-color: var(--light-neutral);
+  border: 1px solid var(--primary-color);
+  padding: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.customInput {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--secondary-color);
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 100%;
+  font-size: 1.1rem;
+}
+
+.customInput::placeholder {
+  color: var(--tertiary);
+  text-transform: none;
+  font-weight: 400;
+}
+
+@media (min-width: 56.5em) {
+  .grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}

@@ -1,0 +1,133 @@
+/* src/components/home/Hero.css */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Image provisoire de salle de sport */
+  background-image: url("https://plus.unsplash.com/premium_photo-1713800444752-4e155bf14bff?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTI3fHxneW0lMjBtZW4lMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww");
+  background-size: cover;
+  background-position: center;
+  padding: 0 2em;
+  text-align: center;
+}
+
+/* Le filtre sombre par-dessus l'image */
+.hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.7),
+    rgba(10, 10, 10, 0.95)
+  );
+  z-index: 1;
+}
+
+/* Le contenu texte par-dessus le filtre */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5em;
+  margin-top: 4em; /* Pour compenser la hauteur de la navbar fixe */
+}
+
+.hero__badge {
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.25em 0.75em;
+  border-radius: var(--radius-sm);
+  letter-spacing: 1px;
+}
+
+.hero__title {
+  font-size: clamp(5em, 8vw, 8em);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.hero__subtitle {
+  color: var(--color-text-secondary);
+  font-size: clamp(1.2em, 2vw, 1.3em);
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1em;
+  margin-top: 1em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero__cta {
+  font-family: var(--font-heading);
+  font-size: 1em;
+  font-weight: 600;
+  padding: 0.75em 2em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+/* Bouton rouge plein */
+.hero__cta--primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-accent);
+}
+
+.hero__cta--primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Bouton transparent avec contour */
+.hero__cta--outline {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-text-primary);
+}
+
+.hero__cta--outline:hover {
+  background-color: rgba(245, 245, 245, 0.1);
+}
+
+.heroButton {
+  font-size: 1.5em !important;
+}
+
+@media (max-width: 480px) {
+  .heroButton {
+    font-size: 1.2em !important;
+  }
+}
+
+/* ... tout le reste inchangé ... */
+
+@media (min-width: 1200px) {
+  .hero__badge {
+    font-size: 1.2em;
+  }
+
+  .hero__cta {
+    font-size: 1.3em;
+  }
+
+  .heroButton {
+    font-size: 1.9em !important;
+  }
+}

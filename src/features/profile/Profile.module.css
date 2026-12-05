@@ -1,0 +1,181 @@
+.main {
+  padding: 15em 0;
+  position: relative;
+}
+
+.userInfoContainer {
+  padding: 2em 3em;
+  background-color: var(--light-neutral);
+  border-radius: var(--radius-sm);
+}
+
+.userInfoContainer:hover .userProfile {
+  border: 4px solid var(--primary-color);
+}
+
+.userInfoContainer:not(:last-child) {
+  margin-bottom: 2em;
+}
+
+.sectionTitleContainer {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: 1.3em;
+}
+
+.sectionIcon {
+  color: var(--primary-color);
+}
+
+.sectionTitle {
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+.form,
+.formOverlay {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5em;
+  justify-content: center;
+  padding: 3em 0;
+}
+
+.imgContainer {
+  position: relative;
+  width: 15em;
+  height: 15em;
+  border-radius: 50%;
+}
+
+.userProfile {
+  width: 100%;
+  object-fit: cover;
+  height: 100%;
+  padding: 1em;
+  border: 4px solid #471f20;
+  border-radius: 50%;
+  transition: all 0.15s ease-in-out;
+}
+
+.editProfile {
+  display: block;
+  padding: 0.85em;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  right: 0px;
+  cursor: pointer;
+}
+
+.profileContainerInfo {
+  display: block;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 1em;
+  font-size: 1.5em;
+  color: var(--light-tertiary);
+  letter-spacing: 1.05px;
+}
+
+.inputContainer {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3em;
+  width: 100%;
+}
+
+.inputFieldContainer {
+  width: 100%;
+  display: grid;
+  gap: 3em;
+}
+
+.inputContainer label {
+  color: var(--light-tertiary) !important;
+  font-size: 1.6em;
+}
+
+.changePassword {
+  align-self: flex-start;
+  display: inline-block;
+  font-size: 1.1em;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.changePassword:hover {
+  text-decoration: underline;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* authScreen taking full screen width */
+.authContainer--custom {
+  width: 43em;
+}
+
+.btnContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  width: 100%;
+}
+
+.buttonCenter {
+  justify-content: center !important;
+}
+.customButton {
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  font-weight: 700;
+}
+
+.customDaySelectField {
+  margin-bottom: 2em;
+}
+
+@media (min-width: 56.25em) {
+  .form {
+    flex-direction: row;
+    gap: 10em;
+  }
+
+  .inputFieldContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .btnContainer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .authContainer--custom {
+    width: 45em;
+  }
+
+  .profileContainer {
+    align-self: flex-start;
+  }
+}

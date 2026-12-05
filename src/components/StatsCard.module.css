@@ -1,0 +1,59 @@
+.statsCardContainer {
+  background-color: var(--light-neutral);
+  padding: 2em 2.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  transition: all 0.15s ease-in-out;
+}
+
+.statsCardContainer:hover {
+  transform: scale(1.05);
+}
+
+.statsCardContainer:hover .statsCardData {
+  transform: scale(1.05);
+}
+
+.cardHeaderContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statsCardIcon {
+  color: var(--primary-color);
+}
+
+.statsCardIndicator,
+.statsCardTitle {
+  color: var(--light-primary);
+  font-size: 1.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.statsCardDataContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+.statsCardData {
+  font-size: 3em;
+  font-family: var(--headline-font);
+  font-weight: 900;
+  transition: all 0.15s ease-in-out;
+}
+
+@media (min-width: 56.5em) {
+  .statsCardTitle,
+  .statsCardIndicator {
+    font-size: 1.8em;
+  }
+
+  .statsCardData {
+    font-size: 3.5em;
+  }
+}

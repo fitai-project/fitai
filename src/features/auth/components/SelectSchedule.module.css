@@ -1,0 +1,20 @@
+.customHeader {
+  color: var(--light-primary);
+  margin: 0;
+}
+
+.schedules {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.scheduleButton {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 56.5em) {
+  .scheduleButton {
+    font-size: 1.8em;
+  }
+}

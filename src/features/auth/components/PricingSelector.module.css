@@ -1,0 +1,31 @@
+.durationTabs {
+  display: flex;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+
+.durationBtn {
+  font-size: 1.6rem;
+}
+
+.emptyState {
+  color: var(--tertiary);
+  font-style: italic;
+  font-size: 1.3rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.tarifContainer {
+  background-color: var(--light-neutral);
+  border: 1px solid var(--grey);
+  padding: 2em 2.5em;
+}
+
+.customInput {
+  background-color: var(--neutral);
+}

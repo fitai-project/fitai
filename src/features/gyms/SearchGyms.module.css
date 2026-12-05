@@ -1,0 +1,46 @@
+.searchPage {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  display: flex;
+  flex-direction: column;
+  /* FIX: Override Vite's default global centering */
+  text-align: left;
+}
+
+.searchPageContent {
+  flex: 1;
+  width: 100%;
+  /* FIX: 120em gives a wider layout for your specific em base */
+  max-width: 150em; 
+  margin: 0 auto;
+  /* FIX: 12em top padding protects the breadcrumbs from the fixed Navbar */
+  padding: 12em 2em 3em; 
+}
+
+.searchPageControls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin-bottom: 2.5em;
+}
+
+.searchPageResultsArea {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.searchPageGridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5em;
+}
+
+.searchPageMapView {
+  padding: 3em;
+  text-align: center;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}

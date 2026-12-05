@@ -1,0 +1,145 @@
+.scheduleCard {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  background-color: #201e1e;
+  border: 1px solid var(--grey);
+  width: 100%;
+  padding: 1.5em;
+  transition: all 0.15s ease-in-out;
+}
+
+.alignRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.description {
+  color: #999;
+  font-size: 1.15rem;
+  margin-top: 4px;
+}
+
+.scheduleTimeHighlight {
+  color: var(--red, #e83c3c);
+}
+
+.scheduleCardIconSquare {
+  border-radius: 8px;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.scheduleCard:hover {
+  transform: scale(1.05) translateY(-0.5px);
+}
+
+.scheduleCard:hover .username {
+  color: var(--secondary-color);
+}
+
+.scheduleCard:hover .scheduleTime {
+  color: var(--light-primary);
+}
+
+.scheduleCard:hover .dot {
+  color: var(--primary-color);
+}
+
+.scheduleCardActive {
+  border: 1px solid var(--primary-color);
+  border-right: 8px solid var(--primary-color);
+}
+
+.scheduleCardActive .username {
+  color: var(--secondary);
+}
+
+.scheduleCardActive .scheduleTime {
+  color: var(--light-primary);
+}
+
+.scheduleCardIcon {
+  width: 6em;
+  height: 6em;
+  border-radius: 50%;
+}
+
+.scheduleCardData {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.username {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: var(--light-tertiary);
+  transition: all 0.15s ease-in-out;
+}
+
+.scheduleTimeContainer {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.dot {
+  display: inline-block;
+  background-color: var(--primary-color);
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  transition: all 0.15s ease-in-out;
+}
+
+.scheduleTime {
+  font-size: 1.3em;
+  color: #a18481;
+  transition: all 0.15s ease-in-out;
+}
+
+.btnContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.rejectBtn {
+  flex-shrink: 0;
+  /* width: 48px; */
+  font-size: 1.2em;
+}
+
+.proposeBtn {
+  flex: 1;
+  font-size: 1.2em;
+}
+
+@media (min-width: 56.5em) {
+  .username {
+    font-size: 2em;
+  }
+
+  .dot {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scheduleTime {
+    font-size: 1.5em;
+  }
+
+  .rejectBtn,
+  .proposeBtn {
+    font-size: 1.4em;
+  }
+
+  .description {
+    font-size: 1.3em;
+  }
+}
