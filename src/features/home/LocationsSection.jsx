@@ -1,4 +1,5 @@
 import styles from "./LocationsSection.module.css";
+import mapImage from "../../assets/map_fitai.png";
 
 const LocationsSection = () => {
   return (
@@ -30,9 +31,8 @@ const LocationsSection = () => {
         {/* Colonne de droite : Visuel/Carte */}
         <div className={styles["locations__visual"]}>
           <div className={styles["locations__map-wrapper"]}>
-            {/* Remplace l'URL de src par le chemin de ta vraie image plus tard */}
             <img
-              src="src/assets/map_fitai.png"
+              src={mapImage}
               alt="Carte des emplacements au Maroc"
               className={styles["locations__map-image"]}
             />
